@@ -13,6 +13,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
+				"fileName": "SampleData",
 				"folderPath": "output",
 				"container": "adf-container"
 			},
