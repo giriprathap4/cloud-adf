@@ -13,7 +13,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
-				"fileName": "Project-Management-Sample-Data.xlsx",
+				"folderPath": "output",
 				"container": "adf-container"
 			},
 			"firstRowAsHeader": true
