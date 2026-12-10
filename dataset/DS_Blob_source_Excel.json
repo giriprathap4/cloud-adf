@@ -1,0 +1,23 @@
+{
+	"name": "DS_Blob_source_Excel",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Blob_Excel"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "Project-Management-Sample-Data.xlsx",
+				"container": "adf-container"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": []
+	}
+}
