@@ -11,9 +11,10 @@
 		"annotations": [],
 		"type": "Excel",
 		"typeProperties": {
+			"sheetName": "Project Management Data",
 			"location": {
 				"type": "AzureBlobStorageLocation",
-				"folderPath": "output",
+				"fileName": "SampleData.xlsx",
 				"container": "adf-container"
 			},
 			"firstRowAsHeader": true
