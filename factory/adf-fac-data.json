@@ -1,0 +1,16 @@
+{
+	"name": "adf-fac-data",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "westus2",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "3252f5c1-153a-4af6-9b90-abcae2f95f16",
+		"tenantId": "13fa479f-68f9-4fef-afc5-30cace5c5c30"
+	}
+}
