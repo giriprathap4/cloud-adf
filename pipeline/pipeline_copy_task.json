@@ -55,8 +55,11 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "DS_Target_CSV",
-						"type": "DatasetReference"
+						"referenceName": "DS_Reusable_CSV",
+						"type": "DatasetReference",
+						"parameters": {
+							"input": "cars.csv"
+						}
 					}
 				]
 			}
