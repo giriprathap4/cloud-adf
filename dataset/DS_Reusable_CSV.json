@@ -5,6 +5,12 @@
 			"referenceName": "LS_AzureBlobStorage",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"input": {
+				"type": "String",
+				"defaultValue": "cars.csv"
+			}
+		},
 		"folder": {
 			"name": "Blob_CSV"
 		},
