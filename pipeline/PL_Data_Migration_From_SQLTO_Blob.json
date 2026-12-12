@@ -1,0 +1,44 @@
+{
+	"name": "PL_Data_Migration_From_SQLTO_Blob",
+	"properties": {
+		"activities": [
+			{
+				"name": "Get_SQL_Tables",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT *\nFROM dbo.Address\nWHERE AddressID = 1\n  AND City = 'Bothell';",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_AZure_SQL",
+						"type": "DatasetReference",
+						"parameters": {
+							"SCHEMA": "  ",
+							"TABLE": " "
+						}
+					},
+					"firstRowOnly": false
+				}
+			}
+		],
+		"folder": {
+			"name": "Day4"
+		},
+		"annotations": []
+	}
+}
