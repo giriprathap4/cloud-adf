@@ -1,0 +1,131 @@
+{
+	"name": "PL_Copy_Entire_Folder_Files_copy1",
+	"properties": {
+		"activities": [
+			{
+				"name": "Get Metadata info",
+				"type": "GetMetadata",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "DS_Binary",
+						"type": "DatasetReference",
+						"parameters": {
+							"FolderName": "source",
+							"FileName": " "
+						}
+					},
+					"fieldList": [
+						"childItems"
+					],
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					},
+					"formatSettings": {
+						"type": "BinaryReadSettings"
+					}
+				}
+			},
+			{
+				"name": "ForEach CSV File",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get Metadata info",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get Metadata info').output.childItems",
+						"type": "Expression"
+					},
+					"isSequential": false,
+					"batchCount": 10,
+					"activities": [
+						{
+							"name": "Copy Each File",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "BinarySource",
+									"storeSettings": {
+										"type": "AzureBlobStorageReadSettings",
+										"recursive": true
+									},
+									"formatSettings": {
+										"type": "BinaryReadSettings"
+									}
+								},
+								"sink": {
+									"type": "BinarySink",
+									"storeSettings": {
+										"type": "AzureBlobStorageWriteSettings"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_Binary",
+									"type": "DatasetReference",
+									"parameters": {
+										"FolderName": "source",
+										"FileName": {
+											"value": "@item().name",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_Binary",
+									"type": "DatasetReference",
+									"parameters": {
+										"FolderName": "my_destination",
+										"FileName": {
+											"value": "@concat(\n    substring(item().name, 0, lastIndexOf(item().name, '.')),\n    '-',\n    formatDateTime(utcNow(), 'yyyMMdd'),\n    '.',\n    last(split(item().name, '.'))\n)",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"source": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "Day3"
+		},
+		"annotations": []
+	}
+}
