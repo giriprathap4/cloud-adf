@@ -26,6 +26,10 @@
 		"LS_Azure_Sql_Database_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "admin_cloud"
+		},
+		"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+			"type": "string",
+			"defaultValue": "leads-10000.csv"
 		}
 	},
 	"variables": {
@@ -1225,6 +1229,46 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/DS_Reusable_CSV')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/schudel trigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "PL_Parameter_Passing",
+							"type": "PipelineReference"
+						},
+						"parameters": {
+							"P_File_Name": "[parameters('schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
+						}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Day",
+						"interval": 1,
+						"startTime": "2026-12-13T15:15:00",
+						"timeZone": "India Standard Time",
+						"schedule": {
+							"minutes": [
+								21
+							],
+							"hours": [
+								18
+							]
+						}
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/PL_Parameter_Passing')]"
 			]
 		}
 	]
