@@ -20,7 +20,7 @@
 		"LS_Azure_Sql_Database_properties_typeProperties_userName": {
 			"value": "admin_cloud"
 		},
-		"schedule trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+		"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
 			"value": "leads-10000.csv"
 		}
 	}
