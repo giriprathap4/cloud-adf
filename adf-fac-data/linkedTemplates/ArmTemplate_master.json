@@ -27,7 +27,7 @@
 			"type": "string",
 			"defaultValue": "admin_cloud"
 		},
-		"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+		"schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
 			"type": "string",
 			"defaultValue": "leads-10000.csv"
 		},
@@ -73,8 +73,8 @@
 					"LS_Azure_Sql_Database_properties_typeProperties_userName": {
 						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_userName')]"
 					},
-					"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
-						"value": "[parameters('schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
+					"schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+						"value": "[parameters('schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
 					}
 				}
 			},

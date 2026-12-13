@@ -27,7 +27,7 @@
 			"type": "string",
 			"defaultValue": "admin_cloud"
 		},
-		"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+		"schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
 			"type": "string",
 			"defaultValue": "leads-10000.csv"
 		}
@@ -1232,7 +1232,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/schudel trigger')]",
+			"name": "[concat(parameters('factoryName'), '/schudel tigger')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1245,7 +1245,7 @@
 							"type": "PipelineReference"
 						},
 						"parameters": {
-							"P_File_Name": "[parameters('schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
+							"P_File_Name": "[parameters('schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
 						}
 					}
 				],
@@ -1254,7 +1254,7 @@
 					"recurrence": {
 						"frequency": "Day",
 						"interval": 1,
-						"startTime": "2026-12-13T15:20:00",
+						"startTime": "2026-12-13T15:24:00",
 						"timeZone": "India Standard Time",
 						"schedule": {
 							"minutes": [
