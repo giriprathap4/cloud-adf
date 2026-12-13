@@ -19,14 +19,14 @@
 			"recurrence": {
 				"frequency": "Day",
 				"interval": 1,
-				"startTime": "2026-12-13T15:20:00",
+				"startTime": "2026-12-13T15:40:00",
 				"timeZone": "India Standard Time",
 				"schedule": {
 					"minutes": [
-						21
+						40
 					],
 					"hours": [
-						18
+						15
 					]
 				}
 			}
