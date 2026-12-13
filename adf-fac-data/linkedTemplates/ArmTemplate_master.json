@@ -11,6 +11,22 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'LS_AzureBlobStorage'"
 		},
+		"LS_Azure_Sql_Database_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_Azure_Sql_Database'"
+		},
+		"LS_Azure_Sql_Database_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "admincloud123.database.windows.net"
+		},
+		"LS_Azure_Sql_Database_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "cloud_sql_db_retails"
+		},
+		"LS_Azure_Sql_Database_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "admin_cloud"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -40,6 +56,18 @@
 					},
 					"LS_AzureBlobStorage_connectionString": {
 						"value": "[parameters('LS_AzureBlobStorage_connectionString')]"
+					},
+					"LS_Azure_Sql_Database_password": {
+						"value": "[parameters('LS_Azure_Sql_Database_password')]"
+					},
+					"LS_Azure_Sql_Database_properties_typeProperties_server": {
+						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_server')]"
+					},
+					"LS_Azure_Sql_Database_properties_typeProperties_database": {
+						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_database')]"
+					},
+					"LS_Azure_Sql_Database_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_userName')]"
 					}
 				}
 			},
