@@ -2,7 +2,7 @@
 	"name": "DS_Reusable_CSV",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "LS_AzureBlobStorage",
+			"referenceName": "LS_ADLS_Data_Lake",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
@@ -29,7 +29,7 @@
 					"value": "@dataset().FolderName",
 					"type": "Expression"
 				},
-				"container": "adf-container"
+				"container": "adls-container"
 			},
 			"columnDelimiter": ",",
 			"rowDelimiter": "\n",
