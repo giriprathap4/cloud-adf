@@ -15,6 +15,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_Azure_Sql_Database'"
 		},
+		"LS_ADLS_Data_Lake_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'LS_ADLS_Data_Lake'"
+		},
 		"LS_Azure_Sql_Database_properties_typeProperties_server": {
 			"type": "string",
 			"defaultValue": "admincloud123.database.windows.net"
@@ -27,9 +31,29 @@
 			"type": "string",
 			"defaultValue": "admin_cloud"
 		},
+		"schedule trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+			"type": "string",
+			"defaultValue": "leads-10000.csv"
+		},
+		"schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+			"type": "string",
+			"defaultValue": "leads-10000.csv"
+		},
+		"Schudel Tirigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+			"type": "string",
+			"defaultValue": "leads-10000.csv"
+		},
 		"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
 			"type": "string",
 			"defaultValue": "leads-10000.csv"
+		},
+		"trigger event based_properties_PL_Event_Based_Copy_Activity_parameters_PP_File_Name": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"trigger event based_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/d0f3e96a-2682-4d34-9784-516fa02949e6/resourceGroups/rg_cloud_resource_group/providers/Microsoft.Storage/storageAccounts/storeageeadls"
 		},
 		"containerUri": {
 			"type": "string",
@@ -64,6 +88,9 @@
 					"LS_Azure_Sql_Database_password": {
 						"value": "[parameters('LS_Azure_Sql_Database_password')]"
 					},
+					"LS_ADLS_Data_Lake_connectionString": {
+						"value": "[parameters('LS_ADLS_Data_Lake_connectionString')]"
+					},
 					"LS_Azure_Sql_Database_properties_typeProperties_server": {
 						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_server')]"
 					},
@@ -72,13 +99,48 @@
 					},
 					"LS_Azure_Sql_Database_properties_typeProperties_userName": {
 						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_userName')]"
-					},
-					"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
-						"value": "[parameters('schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
 					}
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "adf-fac-data_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"schedule trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+						"value": "[parameters('schedule trigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
+					},
+					"schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+						"value": "[parameters('schudel tigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
+					},
+					"Schudel Tirigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+						"value": "[parameters('Schudel Tirigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
+					},
+					"schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
+						"value": "[parameters('schudel trigger_properties_PL_Parameter_Passing_parameters_P_File_Name')]"
+					},
+					"trigger event based_properties_PL_Event_Based_Copy_Activity_parameters_PP_File_Name": {
+						"value": "[parameters('trigger event based_properties_PL_Event_Based_Copy_Activity_parameters_PP_File_Name')]"
+					},
+					"trigger event based_properties_typeProperties_scope": {
+						"value": "[parameters('trigger event based_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adf-fac-data_ArmTemplate_0')]"
+			]
 		}
 	]
 }
