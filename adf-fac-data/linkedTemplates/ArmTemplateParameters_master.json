@@ -5,13 +5,16 @@
 		"factoryName": {
 			"value": "adf-fac-data"
 		},
+		"LS_ADLS_Data_Lake_connectionString": {
+			"value": ""
+		},
 		"LS_AzureBlobStorage_connectionString": {
 			"value": ""
 		},
 		"LS_Azure_Sql_Database_password": {
 			"value": ""
 		},
-		"LS_ADLS_Data_Lake_connectionString": {
+		"LS_Onprem_SqlServer_password": {
 			"value": ""
 		},
 		"LS_Azure_Sql_Database_properties_typeProperties_server": {
@@ -22,6 +25,15 @@
 		},
 		"LS_Azure_Sql_Database_properties_typeProperties_userName": {
 			"value": "admin_cloud"
+		},
+		"LS_Onprem_SqlServer_properties_typeProperties_server": {
+			"value": "GiriPrathap"
+		},
+		"LS_Onprem_SqlServer_properties_typeProperties_database": {
+			"value": "giri_db"
+		},
+		"LS_Onprem_SqlServer_properties_typeProperties_userName": {
+			"value": "quant_user"
 		},
 		"schedule trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
 			"value": "leads-10000.csv"

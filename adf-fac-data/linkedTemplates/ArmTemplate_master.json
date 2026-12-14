@@ -7,6 +7,10 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-fac-data"
 		},
+		"LS_ADLS_Data_Lake_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'LS_ADLS_Data_Lake'"
+		},
 		"LS_AzureBlobStorage_connectionString": {
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'LS_AzureBlobStorage'"
@@ -15,9 +19,9 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_Azure_Sql_Database'"
 		},
-		"LS_ADLS_Data_Lake_connectionString": {
+		"LS_Onprem_SqlServer_password": {
 			"type": "secureString",
-			"metadata": "Secure string for 'connectionString' of 'LS_ADLS_Data_Lake'"
+			"metadata": "Secure string for 'password' of 'LS_Onprem_SqlServer'"
 		},
 		"LS_Azure_Sql_Database_properties_typeProperties_server": {
 			"type": "string",
@@ -30,6 +34,18 @@
 		"LS_Azure_Sql_Database_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "admin_cloud"
+		},
+		"LS_Onprem_SqlServer_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "GiriPrathap"
+		},
+		"LS_Onprem_SqlServer_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "giri_db"
+		},
+		"LS_Onprem_SqlServer_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "quant_user"
 		},
 		"schedule trigger_properties_PL_Parameter_Passing_parameters_P_File_Name": {
 			"type": "string",
@@ -82,14 +98,17 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"LS_ADLS_Data_Lake_connectionString": {
+						"value": "[parameters('LS_ADLS_Data_Lake_connectionString')]"
+					},
 					"LS_AzureBlobStorage_connectionString": {
 						"value": "[parameters('LS_AzureBlobStorage_connectionString')]"
 					},
 					"LS_Azure_Sql_Database_password": {
 						"value": "[parameters('LS_Azure_Sql_Database_password')]"
 					},
-					"LS_ADLS_Data_Lake_connectionString": {
-						"value": "[parameters('LS_ADLS_Data_Lake_connectionString')]"
+					"LS_Onprem_SqlServer_password": {
+						"value": "[parameters('LS_Onprem_SqlServer_password')]"
 					},
 					"LS_Azure_Sql_Database_properties_typeProperties_server": {
 						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_server')]"
@@ -99,6 +118,15 @@
 					},
 					"LS_Azure_Sql_Database_properties_typeProperties_userName": {
 						"value": "[parameters('LS_Azure_Sql_Database_properties_typeProperties_userName')]"
+					},
+					"LS_Onprem_SqlServer_properties_typeProperties_server": {
+						"value": "[parameters('LS_Onprem_SqlServer_properties_typeProperties_server')]"
+					},
+					"LS_Onprem_SqlServer_properties_typeProperties_database": {
+						"value": "[parameters('LS_Onprem_SqlServer_properties_typeProperties_database')]"
+					},
+					"LS_Onprem_SqlServer_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Onprem_SqlServer_properties_typeProperties_userName')]"
 					}
 				}
 			},
