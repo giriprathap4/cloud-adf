@@ -1,0 +1,28 @@
+{
+	"name": "trigger event based",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "PL_Event_Based_Copy_Activity",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"PP_File_Name": "@triggerBody().fileName"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/adls-container/blobs/source/",
+			"blobPathEndsWith": ".csv",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/d0f3e96a-2682-4d34-9784-516fa02949e6/resourceGroups/rg_cloud_resource_group/providers/Microsoft.Storage/storageAccounts/storeageeadls",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}
