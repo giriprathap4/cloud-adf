@@ -1,0 +1,6 @@
+{
+	"name": "IRT-Self-Hosted",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}
