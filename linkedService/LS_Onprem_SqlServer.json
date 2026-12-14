@@ -1,0 +1,21 @@
+{
+	"name": "LS_Onprem_SqlServer",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "GiriPrathap",
+			"database": "giri_db",
+			"encrypt": "mandatory",
+			"trustServerCertificate": true,
+			"authenticationType": "SQL",
+			"userName": "quant_user",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJhNTllOTM5ZC00MDhmLTRiZTUtOWNjZS05MmRjYmUwZWUyNWUiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "IRT-Self-Hosted",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}
