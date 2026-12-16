@@ -27,17 +27,7 @@
 				}
 			],
 			"scriptLines": [
-				"source(output(",
-				"          Film as string,",
-				"          Genre as string,",
-				"          {Lead Studio} as string,",
-				"          {Audience score %} as short,",
-				"          Profitability as double,",
-				"          {Rotten Tomatoes %} as short,",
-				"          {Worldwide Gross} as string,",
-				"          Year as short",
-				"     ),",
-				"     allowSchemaDrift: true,",
+				"source(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> sourceadlscsv",
 				"sourceadlscsv filter(Film == 'Zack and Miri Make a Porno') ~> filterdata",
