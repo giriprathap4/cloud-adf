@@ -12,12 +12,42 @@
 					"name": "sourceadlscsv"
 				}
 			],
-			"sinks": [],
-			"transformations": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Target_CSV",
+						"type": "DatasetReference"
+					},
+					"name": "sinkdata"
+				}
+			],
+			"transformations": [
+				{
+					"name": "filterdata"
+				}
+			],
 			"scriptLines": [
-				"source(allowSchemaDrift: true,",
+				"source(output(",
+				"          Film as string,",
+				"          Genre as string,",
+				"          {Lead Studio} as string,",
+				"          {Audience score %} as short,",
+				"          Profitability as double,",
+				"          {Rotten Tomatoes %} as short,",
+				"          {Worldwide Gross} as string,",
+				"          Year as short",
+				"     ),",
+				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false) ~> sourceadlscsv"
+				"     ignoreNoFilesFound: false) ~> sourceadlscsv",
+				"sourceadlscsv filter(Film == 'Zack and Miri Make a Porno') ~> filterdata",
+				"filterdata sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:['Zack and Miri Make a Porno Dataset'],",
+				"     truncate: true,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     partitionBy('hash', 1)) ~> sinkdata"
 			]
 		}
 	}
