@@ -15,7 +15,7 @@
 			"sinks": [
 				{
 					"dataset": {
-						"referenceName": "DS_Target_CSV",
+						"referenceName": "DS_Data_Flow_CSV_Target",
 						"type": "DatasetReference"
 					},
 					"name": "sinkdata"
@@ -27,7 +27,17 @@
 				}
 			],
 			"scriptLines": [
-				"source(allowSchemaDrift: true,",
+				"source(output(",
+				"          Film as string,",
+				"          Genre as string,",
+				"          {Lead Studio} as string,",
+				"          {Audience score %} as short,",
+				"          Profitability as double,",
+				"          {Rotten Tomatoes %} as short,",
+				"          {Worldwide Gross} as string,",
+				"          Year as short",
+				"     ),",
+				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> sourceadlscsv",
 				"sourceadlscsv filter(Film == 'Zack and Miri Make a Porno') ~> filterdata",
