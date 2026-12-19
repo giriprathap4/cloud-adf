@@ -1,0 +1,64 @@
+{
+	"name": "DF_Blob_CSV_Select",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Data_Flow_CSV",
+						"type": "DatasetReference"
+					},
+					"name": "source"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Data_Flow_CSV_Target",
+						"type": "DatasetReference"
+					},
+					"name": "sinktotarget"
+				}
+			],
+			"transformations": [
+				{
+					"name": "selectColums"
+				},
+				{
+					"name": "sortdata"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          Film as string,",
+				"          Genre as string,",
+				"          {Lead Studio} as string,",
+				"          {Audience score %} as short,",
+				"          Profitability as double,",
+				"          {Rotten Tomatoes %} as short,",
+				"          {Worldwide Gross} as string,",
+				"          Year as short",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     partitionBy('hash', 1)) ~> source",
+				"source select(mapColumn(",
+				"          Film,",
+				"          Year,",
+				"          {Worldwide Gross}",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectColums",
+				"selectColums sort(asc(Film, true),",
+				"     caseInsensitive: true,",
+				"     partitionBy('hash', 1)) ~> sortdata",
+				"sortdata sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinktotarget"
+			]
+		}
+	}
+}
