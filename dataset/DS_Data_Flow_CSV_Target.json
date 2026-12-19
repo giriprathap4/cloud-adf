@@ -13,7 +13,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
-				"fileName": "Zack",
+				"fileName": "MovieZackDataset",
 				"folderPath": "Target",
 				"container": "adf-container"
 			},
